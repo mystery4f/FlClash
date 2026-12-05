@@ -18,20 +18,22 @@ int _compare(String a, String b) {
 }
 
 void main() {
-  test('release builds pin a Flutter whose Linux engine draws without '
-      'glBlitFramebuffer in place', () {
+  test('release builds pin a Flutter whose Linux engine has the window '
+      'fixes the release relies on', () {
     final workflow =
         loadYaml(File('.github/workflows/build.yaml').readAsStringSync())
             as YamlMap;
     final pinned = (workflow['env'] as YamlMap)['FLUTTER_VERSION'] as String;
 
     expect(
-      _compare(pinned, '3.50.1'),
+      _compare(pinned, '3.50.2'),
       greaterThanOrEqualTo(0),
       reason:
           'Flutter 3.50.0 shifts the Linux window content by half its size '
-          'on drivers without glBlitFramebuffer, all NVIDIA ones included '
-          '(flutter/flutter#195885, fixed in 3.50.1)',
+          'on drivers without glBlitFramebuffer (flutter/flutter#195885, fixed '
+          'in 3.50.1), and 3.50.1 deadlocks the Linux Wayland subsurface '
+          'renderer on the second resize (flutter/flutter#196663, fixed by '
+          'flutter/flutter#197353 in 3.50.2).',
     );
   });
 }

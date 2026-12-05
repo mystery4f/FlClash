@@ -10,6 +10,11 @@ Flutter ships a stable release about once a quarter, three minor versions apart 
 between are beta only, so a fix that lands on `main` reaches the next stable minor, three above the current one.
 Hotfix releases (3.50.x) carry only cherry-picks listed in the SDK's `CHANGELOG.md`.
 
+3.50.2 is the minimum patch for Linux: its cherry-picked engine change
+[flutter/flutter#197353](https://github.com/flutter/flutter/pull/197353) fixes the subsurface lockup
+([flutter/flutter#196663](https://github.com/flutter/flutter/issues/196663)) that 3.50.1 reproduces on niri as
+`Timed out waiting for subsurface frame` followed by a permanent freeze. Do not move the pin back to 3.50.1.
+
 The SDK checkout carries the engine sources under `engine/src/flutter`, so an entry below that names an engine file can
 be checked against the new SDK with a plain `diff` of that file between the two checkouts.
 
